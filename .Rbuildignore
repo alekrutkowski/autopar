@@ -1,0 +1,9 @@
+^\.github$
+^\.gitignore$
+^LICENSE\.md$
+^bench$
+^DESIGN\.md$
+^check\.R$
+^autopar[.]Rcheck$
+^autopar_.*[.]tar[.]gz$
+^autopar_.*[.]zip$

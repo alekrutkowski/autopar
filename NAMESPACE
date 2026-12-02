@@ -1,0 +1,5 @@
+export(do.call.async)
+export(lapply.parallel)
+S3method("[",autopar_task)
+S3method(print,autopar_task)
+S3method(promises::as.promise,autopar_task)

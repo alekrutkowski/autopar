@@ -1,0 +1,33 @@
+Package: autopar
+Type: Package
+Title: Automatic Local Asynchronous Calls and Parallel Apply
+Version: 0.2.2
+Authors@R: person("Alek", "Rutkowski", email = "alek.rutkowski@gmail.com",
+    role = c("aut", "cre", "cph"))
+Author: Alek Rutkowski [aut, cre, cph]
+Maintainer: Alek Rutkowski <alek.rutkowski@gmail.com>
+URL: https://github.com/alekrutkowski/autopar
+BugReports: https://github.com/alekrutkowski/autopar/issues
+Description: Provides an asynchronous analogue of 'do.call()' and an ordered
+    parallel analogue of 'lapply()' with automatic, reusable local worker
+    pools, compact lexical snapshots and selective shared-memory staging.
+    Uses the compiled shared-memory task scheduler in 'mizu' and the
+    alternative vector representations in 'mori'.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.3.0)
+Imports:
+    codetools,
+    lobstr (>= 1.1.0),
+    mizu (>= 0.1.1),
+    mori (>= 0.2.2),
+    parallelly
+Suggests:
+    later,
+    promises,
+    testthat (>= 3.0.0),
+    data.table
+Config/testthat/edition: 3
+RoxygenNote: 7.3.3
+ByteCompile: true
+NeedsCompilation: no

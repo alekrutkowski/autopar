@@ -1,0 +1,26 @@
+name: Source release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::rcmdcheck
+          needs: check
+      - name: Build and verify source package
+        run: |
+          R CMD build --no-build-vignettes .
+          R CMD check --no-manual autopar_*.tar.gz
+      - name: Publish source package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" autopar_*.tar.gz --generate-notes
